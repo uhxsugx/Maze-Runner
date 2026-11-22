@@ -83,7 +83,7 @@ void pauseMenu(RenderWindow &window)
     title.setFillColor(Color::Yellow);
     window.draw(title);
 
-    Text options(font, "1. Resume/Pause (P)\n 2. Restart (R)\n 3. Exit (Ecs.)", 25);
+    Text options(font, "1. Resume/Pause (P)\n2. Restart (R)\n3. Exit (Ecs.)", 25);
     options.setPosition({250.f, 250.f});
     window.draw(options);
 
@@ -100,7 +100,7 @@ void pauseMenu(RenderWindow &window)
 void winScreen(RenderWindow &window)
 {
     Texture backgroundTexture;
-    if(!backgroundTexture.loadFromFile("data/images/Ancient Egyptian Temple Maze.png"))
+    if(!backgroundTexture.loadFromFile("data/images/triumph.png"))
     {
         cout << "Image not found !" << endl;
         return;
@@ -108,40 +108,5 @@ void winScreen(RenderWindow &window)
     Sprite background(backgroundTexture);
     background.setScale({(float)window.getSize().x/backgroundTexture.getSize().x, (float)window.getSize().y/backgroundTexture.getSize().y});
     window.draw(background);
-    Font font;
-    if(!font.openFromFile("data/fonts/Minecraft.ttf"))
-    {
-        cout << "Font dont open. menus.cpp" << endl;
-        return;
-    }
-
-    Text text(font, "YOU WIN!!", 50);
-    text.setFillColor(Color::Yellow);
-    text.setPosition(Vector2f(250, 150));
-    window.draw(text);
-
-    Text retry_info(font, "Press R to retry and Enter to exit", 25);
-    retry_info.setFillColor(Color::White);
-    retry_info.setPosition({250.f, 250.f});
-    window.draw(retry_info);
     return;
-}
-
-void Credits(RenderWindow &window)
-{
-    Font font;
-    if(!font.openFromFile("data/fonts/Minecraft.ttf"))
-    {
-	cout << "No font found";
-	return;
-    }
-
-    Text heading(font);
-    Text credits(font);
-
-    heading.setString("Credits");
-    heading.setPosition(Vector2f(250, 250));
-    heading.setFillColor(Color::Yellow);
-
-    window.draw(heading);
 }

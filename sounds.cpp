@@ -52,7 +52,7 @@ void backgroundMusic(Music &music, int level)
        	}
     }
     music.setLooping(true);
-    music.setVolume(25.0);
+    music.setVolume(15.0);
     music.play();
 }
 
@@ -66,7 +66,7 @@ void gunSound(Sound &sound, int mode)
     }
 
     sound.setVolume(50.0);
-    if(shoot  )//&& sound.getStatus() != Sound::Status::Playing)
+    if(shoot && sound.getStatus() != Sound::Status::Playing)
         sound.play();
 }
 

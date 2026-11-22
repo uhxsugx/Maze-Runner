@@ -272,4 +272,5 @@ void makebossroom(RenderWindow &window)
 
         }
     }
+    return;
 }

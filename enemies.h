@@ -4,7 +4,7 @@
 #include <SFML/Graphics.hpp>
 
 void initializeBoss(int width, int length);
-void drawBoss(sf::RenderWindow &window);
+void drawBoss(sf::RenderWindow &window, sf::Sound &roar);
 void drawBossBar(sf::RenderWindow &window);
 int bossDamage(int damage);
 int getBossHealth();

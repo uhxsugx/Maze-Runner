@@ -5,29 +5,38 @@ using namespace std;
 using namespace sf;
 int playerX, playerY, playerHealth;
 float playerSpeed;
-float player_size = 20.0;
+float player_size = 25.0;
 
 void initializePlayer()
 {
 	playerX = 30;
 	playerY = 30;
 	playerHealth = 100;
-	playerSpeed = 1;	
+	playerSpeed = 1.0;
 }
+
+
 void drawPlayer(RenderWindow & window)
 {
 	RectangleShape playerTexture({player_size, player_size});
 	float width =static_cast<float> (playerTexture.getSize().x);
 	float length =static_cast<float> (playerTexture.getSize().y);
-	playerTexture.setFillColor(Color::Green);
-	playerTexture.setOutlineColor(Color::White);
-	playerTexture.setOutlineThickness(1.f);
+//	playerTexture.setFillColor(Color::Green);
+//	playerTexture.setOutlineColor(Color::White);
+//	playerTexture.setOutlineThickness(1.f);
 	playerTexture.setPosition(Vector2f(playerX, playerY));
+
+	static Texture backgroundTexture;
+	if(!backgroundTexture.loadFromFile("data/images/p1.png"))
+	return;
+	playerTexture.setTexture(&backgroundTexture);
+
 	window.draw(playerTexture);
 }
 using namespace Keyboard;
 void movePlayer(int windowWidth,int windowHeight, int &player1X, int &player1Y)
 {
+	
 	if (isKeyPressed(Key::D))
 	{
 		if (playerX + playerSpeed <= (windowWidth-player_size) &&

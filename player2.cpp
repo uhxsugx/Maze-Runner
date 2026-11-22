@@ -4,7 +4,7 @@
 using namespace std;
 using namespace sf;
 int player2X, player2Y, player2Health, player2Speed;
-float player2_size = 20.0;
+float player2_size = 25.0;
 RectangleShape playerTexture2({player2_size, player2_size});
 
 void initializePlayer2()
@@ -20,10 +20,15 @@ void drawPlayer2(RenderWindow& window)
 {
 	float width =static_cast<float> (playerTexture2.getSize().x);
 	float length =static_cast<float> (playerTexture2.getSize().y);
-	playerTexture2.setFillColor(Color::Blue);
-	playerTexture2.setOutlineColor(Color::White);
-	playerTexture2.setOutlineThickness(1.f);
+//	playerTexture2.setFillColor(Color::Blue);
+//	playerTexture2.setOutlineColor(Color::White);
+//	playerTexture2.setOutlineThickness(1.f);
 	playerTexture2.setPosition(Vector2f(player2X, player2Y));
+
+	Texture backgroundTexture;
+	if(!backgroundTexture.loadFromFile("data/images/p2.png"))
+	return;
+	playerTexture2.setTexture(&backgroundTexture);
 	window.draw(playerTexture2);
 }
 

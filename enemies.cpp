@@ -1,4 +1,7 @@
 #include<cstdlib>
+#include <SFML/Audio.hpp>
+#include <random>
+#include <SFML/System.hpp>
 #include <SFML/Graphics.hpp>
 #include "player.h"
 #include "player2.h"
@@ -18,6 +21,8 @@ extern RectangleShape playerTexture2;
 extern RectangleShape playerTexture;
 extern int player2Y,player2X;
 double distance(float x1, float x2, float y1, float y2);
+
+void drawEnemies(RenderWindow &window, int level);
 
 int bossHealth;
 float bossX, bossY;
@@ -40,6 +45,8 @@ bool gunTargetsBoss;
 bool gunActive;
 bool gunReloading;
 Clock gunReloadClock;
+Clock clock1;
+Clock clock2;
 
 bool circleRectangleCollision(float circleX, float circleY, float radius, float rectangleX, float rectangleY, float rectangleWidth, float rectangleHeight)
 {
@@ -65,26 +72,57 @@ void initializeBoss(int width, int length)
     bossX = width / 2.0f - boss_size;
     bossY = length / 2.0f - boss_size;
     bossHealth = 750;
-    bossSpeed = 0.5;
+    bossSpeed = 0.1;
     bossTouchingPlayer1 = false;
     bossTouchingPlayer2 = false;
 }
 
-void drawBoss(RenderWindow &window)
+int attack = 3;
+int drawBoss(RenderWindow &window, Sound &roar)
 {
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<int> pick(1, 3);
+bool isAngry;
     static Texture brickTexture;
     static bool textureLoaded;
 
-    textureLoaded = brickTexture.loadFromFile("data/images/boss normal.png");
+    
+    if(clock1.getElapsedTime().asSeconds() >= 3)
+    {
+	attack = pick(gen);
+	clock1.restart();
+    }
 
-    if(!textureLoaded)
-	return;
+if(attack == 1)
+{
+textureLoaded = brickTexture.loadFromFile("data/images/boss rage.png");
+bossSpeed = 1.11;
+roar.setVolume(50.0);
+if(roar.getStatus() != Sound::Status::Playing)
+roar.play();
+}
 
+
+if(attack == 2)
+{
+textureLoaded = brickTexture.loadFromFile("data/images/boss normal.png");
+bossSpeed = 0.5;
+drawEnemies(window, 5);
+}
+
+
+if(attack == 3)
+{
+textureLoaded = brickTexture.loadFromFile("data/images/boss attack.png");
+bossSpeed = 0.5;
+}
     CircleShape boss(boss_size);
     //boss.setFillColor(Color(104, 0, 152));
     boss.setPosition(Vector2f(bossX, bossY));
     boss.setTexture(&brickTexture);
     window.draw(boss);
+	return attack;
 }
 
 void drawBossBar(RenderWindow &window)
@@ -179,7 +217,6 @@ int moveBoss(sf::RenderWindow &window, int player1X, int player1Y, int player2X,
     bossTouchingPlayer2 = hitPlayer2;
 
     return hits;
-
 }
 
 double distance(float x1, float x2, float y1, float y2)
@@ -277,7 +314,7 @@ void initializeGun(float speed)
 
 void shootGun(int playerX, int playerY)
 {
-    if(gunActive || (gunReloading && gunReloadClock.getElapsedTime() < seconds(1.0)))
+    if(gunActive || (gunReloading && gunReloadClock.getElapsedTime() < seconds(0.5)))
         return;
 
     gunX = playerX + 10.0f;
@@ -471,9 +508,10 @@ void drawEnemies(RenderWindow &window, int level)
 	enemyCount = 6;
     else if(level == 4)
 	enemyCount = 10;
-    else
-	enemyCount = 0;
-
+    if(attack == 2)
+	{
+enemyCount = 10; 
+for(int i = 0; i < enemyCount; i++) enemyActive[i] = true;}
     for(int i = 0; i < enemyCount; i++)
     {
         if(enemyActive[i])
@@ -535,3 +573,4 @@ int moveEnemies(int player1X, int player1Y, int player2X, int player2Y, int mode
 
     return hits;
 }
+

@@ -10,11 +10,13 @@
 #include "map.h"
 #include <SFML/Graphics.hpp>
 #include <SFML/Audio.hpp>
+#include <SFML/System.hpp>
 
 using namespace std;
 using namespace sf;
 int main()
 {
+	Clock clock;
 	selectRandomMaze();
 	srand(time(0));
 	bool break_flag = false;
@@ -50,12 +52,17 @@ int main()
 	int player2Y = 30;
 	initializeBoss(width, length);
 	initializeEnemies(width, length,players);
-	initializeGun(2.0);
+	initializeGun(20.0);
 	
 	int level = 1;
 	Music music;
 	backgroundMusic(music, level);
 	
+	SoundBuffer roar;
+	if(!roar.loadFromFile("data/sounds/rage pharoah.wav"))
+	return -1;
+	Sound p_roar(roar);
+
 	SoundBuffer gun_buffer;
     if(!gun_buffer.loadFromFile("data/sounds/gunshot.mp3"))
 	return -1;
@@ -207,7 +214,7 @@ int main()
 			{
 				makebossroom(Gamewin);
 				drawBossBar(Gamewin);
-				drawBoss(Gamewin);
+				if(!ispaused) drawBoss(Gamewin, p_roar);
 				int bossHits = moveBoss(Gamewin, player1X, player1Y, player2X, player2Y, players);
 				if(bossHits == 1)
 				{
@@ -224,6 +231,12 @@ int main()
 					health1 = takeDamage(10);
 					health2 = takeDamagePlayer2(10);
 					damageSound(damage_sound);
+				}
+
+				if(clock.getElapsedTime().asSeconds() >= 30.f)
+				{
+					cout << "It happened" << endl;
+					clock.restart();
 				}
 			}
 			else
