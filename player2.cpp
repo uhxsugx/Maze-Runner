@@ -3,7 +3,8 @@
 #include "map.h"
 using namespace std;
 using namespace sf;
-int player2X, player2Y, player2Health, player2Speed;
+int player2X, player2Y, player2Health;
+float player2Speed;
 float player2_size = 25.0;
 RectangleShape playerTexture2({player2_size, player2_size});
 
@@ -12,7 +13,7 @@ void initializePlayer2()
     player2X = 60;
     player2Y = 30;
     player2Health = 100;
-    player2Speed = 1;
+    player2Speed = 5.0;
 
 }
 

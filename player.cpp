@@ -12,7 +12,7 @@ void initializePlayer()
 	playerX = 30;
 	playerY = 30;
 	playerHealth = 100;
-	playerSpeed = 1.0;
+	playerSpeed = 5.0;
 }
 
 
